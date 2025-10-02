@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brian Kiprop — Portfolio</title>
+    <meta name="description" content="Portfolio of Brian Kiprop — projects, resume, lab challenges and contact." />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --accent-blue:#0f62fe;
+        --accent-green:#41db1b;
+        --muted:#ef1111;
+        --bg:#3ae514;
+        --card:#ffffff;
+        --glass: rgba(255,255,255,0.85);
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{
+        font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+        margin:0;
+        background:linear-gradient(180deg,#68f23f 0%,#3cf20e 100%);
+        color:#0f172a;
+        line-height:1.5;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+      }
+      .container{max-width:1000px;margin:32px auto;padding:24px}
+      /* marquee */
+      .marquee-header{
+        background:var(--accent-blue);
+        color:rgb(65, 232, 23);
+        padding:10px;
+        font-weight:700;
+        font-size:16px;
+        text-align:center;
+        border-radius:8px;
+        margin-bottom:20px;
+      }
+      /* header / nav */
+      header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+      .brand{display:flex;align-items:center;gap:14px}
+      .brand img{width:72px;height:72px;border-radius:12px;object-fit:cover;box-shadow:0 6px 18px rgba(15,23,42,0.08)}
+      .brand h1{font-size:20px;margin:0}
+      nav a{margin-left:12px;color:var(--muted);text-decoration:none;font-weight:600}
+      nav a:hover{color:var(--accent-blue)}
+      /* hero */
+      .hero{display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:24px;align-items:center}
+      .hero-card{background:var(--glass);padding:22px;border-radius:12px;box-shadow:0 8px 24px rgba(2,6,23,0.06)}
+      .tagline{color:var(--muted);margin-top:8px}
+      .cta{margin-top:14px}
+      .btn{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+      .btn-primary{background:var(--accent-green);color:#fff}
+      .btn-outline{border:1px solid #dfefff;color:var(--accent-blue);background:transparent}
+      /* card + layout */
+      section{margin-top:22px}
+      h2{font-size:18px;margin:0 0 10px 0}
+      .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+      .muted{color:var(--muted);font-size:14px}
+      ul.clean{list-style:none;padding-left:0}
+      ul.clean li{padding:6px 0;border-bottom:1px dashed #eef2f8}
+      .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+      .skill{background:#f1f5f9;padding:6px 10px;border-radius:999px;font-size:13px;color:#0f172a}
+      .projects .project{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+      .project img{width:140px;height:90px;object-fit:cover;border-radius:8px;flex-shrink:0}
+      .project .meta{flex:1}
+      .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+      .tag{font-size:12px;padding:6px 8px;background:#f8fafc;border-radius:8px;border:1px solid #e6eefc}
+      .lab{margin-top:12px}
+      .lab .lab-item{margin-bottom:16px}
+      .lab pre{background:#0b1220;color:#dbeafe;padding:12px;border-radius:8px;overflow:auto}
+      footer{margin-top:28px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+      /* gallery */
+      .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:12px}
+      .gallery img{width:100%;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+      /* social buttons */
+      .social-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+      .social-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;color:white;text-decoration:none;font-weight:700}
+      .youtube{background:#ff0000}
+      .facebook{background:#3b5998}
+      .linkedin{background:#0a66c2}
+      .icon{width:18px;height:18px;display:inline-block;vertical-align:middle}
+      /* responsive */
+      @media (max-width:880px){.hero{grid-template-columns:1fr}.brand h1{font-size:18px}.project img{width:120px;height:80px}}
+      @media (max-width:480px){.container{padding:16px}.hero{grid-template-columns:1fr}.brand img{width:56px;height:56px}}
+      /* small helpers */
+      .muted-small{color:var(--muted);font-size:13px}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- marquee (as requested) -->
+      <div class="marquee-header" role="status" aria-live="polite">
+        <marquee behavior="scroll" direction="left" scrollamount="4">
+          🚀 Welcome to Brianseverall Solutions | Your Tech Partner | Call: +254754415514 | #DigitalKenya 💻🌐
+        </marquee>
+      </div>
+
+      <!-- header -->
+      <header>
+        <div class="brand">
+          <img src="https://i.postimg.cc/T1fNpXr3/Whats-App-Image-2025-06-13-at-12-11-17.jpg" alt="Brian Kiprop photo">
+          <div>
+            <h1>Brian Kiprop Bett — Data & Web Developer</h1>
+            <div class="muted">I build data-driven solutions, clean datasets, and create interactive web dashboards</div>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#resume">Resume</a>
+          <a href="#projects">Projects</a>
+          <a href="#labs">Lab Challenges</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <!-- Hero / Home -->
+      <main class="hero" id="home">
+        <div class="hero-card">
+          <h2>Home</h2>
+          <p class="muted">Welcome — this portfolio captures my CV, projects and lab challenge writeups for course submission and employers.</p>
+          <p style="margin-top:12px"><strong>Tagline:</strong> Data wrangler • Dashboard builder • Problem solver</p>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="#projects">See projects</a>
+            <a class="btn btn-outline" href="#resume" style="margin-left:8px">View resume outline</a>
+          </div>
+
+          <div style="margin-top:14px" class="muted">Location: Nandi Hills, Kenya • Availability: Internship / Part-time</div>
+
+          <div style="margin-top:14px">
+            <strong>Quick contact</strong>
+            <div class="muted-small">Email: <a href="mailto:brianseverallsolutions@gmail.com">brianseverallsolutions@gmail.com</a> • Phone: +254 754 415 514</div>
+          </div>
+
+          <div class="social-row" aria-label="Social links">
+            <a class="social-btn youtube" href="https://youtube.com/@brianseverall?si=zoQg9bflOHDdNYzj" target="_blank" rel="noopener noreferrer">
+              <!-- YouTube SVG icon -->
+              <svg class="icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M23.498 6.186a2.98 2.98 0 0 0-2.098-2.108C19.407 3.5 12 3.5 12 3.5s-7.407 0-9.4.578A2.98 2.98 0 0 0 .503 6.186 31.956 31.956 0 0 0 0 12a31.956 31.956 0 0 0 .503 5.814 2.98 2.98 0 0 0 2.098 2.108c1.993.578 9.399.578 9.399.578s7.407 0 9.4-.578a2.98 2.98 0 0 0 2.098-2.108A31.956 31.956 0 0 0 24 12a31.956 31.956 0 0 0-.502-5.814zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+              YouTube
+            </a>
+
+            <a class="social-btn facebook" href="https://www.facebook.com/BRIANSEVERALL10" target="_blank" rel="noopener noreferrer">
+              <!-- Facebook SVG icon -->
+              <svg class="icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07C2 17.08 5.66 21.25 10.44 22v-7.01H8.07v-2.92h2.37V9.84c0-2.35 1.4-3.64 3.55-3.64 1.03 0 2.09.18 2.09.18v2.3h-1.18c-1.16 0-1.52.72-1.52 1.46v1.75h2.59l-.41 2.92h-2.18V22C18.34 21.25 22 17.08 22 12.07z"/></svg>
+              Facebook
+            </a>
+
+            <a class="social-btn linkedin" href="https://ke.linkedin.com/in/brian-kiprop-281bb3353" target="_blank" rel="noopener noreferrer">
+              <!-- LinkedIn SVG icon -->
+              <svg class="icon" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.447 20.452H17.2v-5.569c0-1.328-.027-3.036-1.849-3.036-1.85 0-2.134 1.445-2.134 2.939v5.666H9.006V9.5h3.087v1.507h.043c.43-.815 1.48-1.673 3.047-1.673 3.257 0 3.86 2.145 3.86 4.935v6.183zM5.337 8.009a1.788 1.788 0 1 1 0-3.577 1.788 1.788 0 0 1 0 3.577zM6.84 20.452H3.837V9.5H6.84v10.952zM22.225 0H1.771C.792 0 0 .774 0 1.73v20.538C0 23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 22.269V1.73C24 .774 23.2 0 22.225 0z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <aside style="width:100%">
+          <div class="card">
+            <h3 style="margin:0 0 6px 0">Contact</h3>
+            <div class="muted">Reach out for collaborations, internships or academic enquiries</div>
+            <ul class="clean" style="margin-top:10px">
+              <li><strong>Email:</strong> <a href="mailto:brianseverallsolutions@gmail.com">brianseverallsolutions@gmail.com</a></li>
+              <li><strong>Phone:</strong> +254 754 415 514</li>
+              <li><strong>GitHub:</strong> <a href="https://github.com/Brianseverall" target="_blank" rel="noopener noreferrer">github.com/Brianseverall</a></li>
+              <li><strong>LinkedIn:</strong> <a href="https://ke.linkedin.com/in/brian-kiprop-281bb3353" target="_blank" rel="noopener noreferrer">ke.linkedin.com/in/brian-kiprop-281bb3353</a></li>
+            </ul>
+            <div style="margin-top:12px">
+              <a class="btn btn-primary" href="#contact">Message</a>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Resume Outline -->
+      <section id="resume" aria-labelledby="resume-heading">
+        <h2 id="resume-heading">Resume outline</h2>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card">
+            <h3>Academic background</h3>
+            <p class="muted">Tindiret Technical & Vocational College — Certificate & Diploma in ICT</p>
+            <ul>
+              <li><strong>TEMSO Primary School</strong> (2006–2014)</li>
+              <li><strong>Henry Kosgei High School</strong> (2015–2018)</li>
+              <li><strong>Tindiret Technical & Vocational College</strong>
+                <ul>
+                  <li>Certificate in Information Communication Technology (2022–2023)</li>
+                  <li>Diploma in Information Communication Technology (2024–2025)</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h3 style="margin-top:12px">Certifications & Training</h3>
+            <ul class="muted">
+              <li>Kaggle — Data & AI learning (coursework and hands-on notebooks)</li>
+              <li>(Add any formal certificates here — e.g., online course or vendor cert)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Work experience & roles</h3>
+            <p class="muted"><strong>SiREET OEP COMPANY LIMITED</strong></p>
+            <ul>
+              <li>Attachment: Jan 2023 – May 2023 — ICT support, system setup, client tasks</li>
+              <li>Employment: Jan 2025 – Jun 2025 — ICT support, small web tasks and maintenance</li>
+            </ul>
+
+            <h3 style="margin-top:12px">Skills</h3>
+            <div class="skills">
+              <span class="skill">Python</span>
+              <span class="skill">Pandas</span>
+              <span class="skill">SQL</span>
+              <span class="skill">HTML/CSS</span>
+              <span class="skill">JavaScript</span>
+              <span class="skill">PHP</span>
+              <span class="skill">Git</span>
+              <span class="skill">Streamlit</span>
+            </div>
+
+            <h3 style="margin-top:12px">Programming languages</h3>
+            <div class="muted-small" style="margin-top:6px">
+              C • C++ • Java • Python • JavaScript • HTML • CSS • PHP • SQL • C# • Visual Basic
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" style="margin-top:18px">Projects (selected)</h2>
+
+        <!-- Project 1 -->
+        <div class="card project" style="margin-top:12px">
+          <img src="https://via.placeholder.com/640x360?text=Netflix+Data+Wrangling" alt="Netflix data wrangling screenshot">
+          <div class="meta">
+            <h3>1. Netflix Data Wrangling & Dashboard</h3>
+            <div class="muted">Tools: Python, Pandas, Matplotlib, Streamlit</div>
+            <p style="margin-top:8px">Objective: Clean the Kaggle Netflix dataset, handle missing values, normalize date fields and build an interactive Streamlit dashboard for exploration. Includes EDA and visual filters.</p>
+            <div class="tags">
+              <span class="tag">Data Cleaning</span><span class="tag">Streamlit</span><span class="tag">Pandas</span>
+            </div>
+            <div style="margin-top:10px"><a href="https://github.com/Brianseverall/" target="_blank" rel="noopener noreferrer">View code</a> • <a href="#" rel="noopener noreferrer">Live demo (replace with link)</a></div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card project">
+          <img src="https://via.placeholder.com/640x360?text=Personal+Blog" alt="Personal blog screenshot">
+          <div class="meta">
+            <h3>2. Personal Blog & Notes</h3>
+            <div class="muted">Tools: Next.js / Static site</div>
+            <p style="margin-top:8px">Objective: Publish tutorials and lab writeups, maintain a portfolio of course work, and document learning progress.</p>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">Markdown</span></div>
+            <div style="margin-top:10px"><a href="https://github.com/Brianseverall/" target="_blank" rel="noopener noreferrer">View code</a></div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card project">
+          <img src="https://via.placeholder.com/640x360?text=ICT+Services+Portal" alt="ICT services portal screenshot">
+          <div class="meta">
+            <h3>3. ICT Services & Booking Portal</h3>
+            <div class="muted">Tools: PHP, MySQL, HTML/CSS</div>
+            <p style="margin-top:8px">Objective: Build a small portal for booking ICT services (printing, scanning, troubleshooting) and manage client records.</p>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+            <div style="margin-top:10px"><a href="https://github.com/Brianseverall/" target="_blank" rel="noopener noreferrer">View code</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lab challenges -->
+      <section id="labs" class="lab" aria-labelledby="labs-heading">
+        <h2 id="labs-heading" style="margin-top:18px">Lab Challenges (selected writeups)</h2>
+
+        <div class="card lab-item">
+          <h3>Challenge A — Data Cleaning Task (Course Lab)</h3>
+          <p class="muted">Problem statement: Given a messy dataset (missing values, inconsistent dates, duplicate rows), prepare a cleaned dataset ready for analysis.</p>
+          <h4>Approach</h4>
+          <ul>
+            <li>Inspect dataset with Pandas (<code>df.head(), df.info()</code>).</li>
+            <li>Standardize date formats, parse dates with <code>pd.to_datetime</code>.</li>
+            <li>Fill or drop missing values based on column importance.</li>
+            <li>Remove duplicates and validate data ranges.</li>
+          </ul>
+          <h4>Tools used</h4>
+          <p class="muted">Python, Pandas, Jupyter Notebook</p>
+          <h4>Screenshots</h4>
+          <div class="gallery" style="margin-top:8px">
+            <img src="https://via.placeholder.com/420x240?text=Notebook+snippet" alt="Notebook screenshot">
+            <img src="https://via.placeholder.com/420x240?text=Cleaned+data+preview" alt="Cleaned data">
+          </div>
+          <h4 style="margin-top:10px">Key lessons learned</h4>
+          <ul>
+            <li>Always inspect data types early — wrong types cause silent errors.</li>
+            <li>Make conservative choices about dropping data; document assumptions.</li>
+            <li>Write reusable cleaning functions for repeatable labs.</li>
+          </ul>
+        </div>
+
+        <div class="card lab-item">
+          <h3>Challenge B — Basic Web CTF (Personal)</h3>
+          <p class="muted">Problem statement: A vulnerable web form exposes reflected XSS. Find exploit and propose fix.</p>
+          <h4>Approach</h4>
+          <ol>
+            <li>Analyze form input handling and response page.</li>
+            <li>Inject simple payloads to confirm XSS vector.</li>
+            <li>Propose input sanitization and output encoding as fixes.</li>
+          </ol>
+          <h4>Tools used</h4>
+          <p class="muted">Browser DevTools, Burp Suite (community), netcat (if needed)</p>
+          <h4>Screenshots</h4>
+          <img src="https://via.placeholder.com/640x300?text=Exploit+Screenshot" alt="Exploit screenshot" style="width:100%;border-radius:8px;margin-top:8px">
+          <h4>Key lessons learned</h4>
+          <ul>
+            <li>Always treat user input as untrusted — use proper escaping and CSP headers.</li>
+            <li>Document vulnerability responsibly and test fixes in staging.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <h2 style="margin-top:18px">Contact & Links</h2>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card">
+            <h3>Get in touch</h3>
+            <p class="muted">Email is best for professional and academic requests.</p>
+            <p><strong>Email:</strong> <a href="mailto:brianseverallsolutions@gmail.com">brianseverallsolutions@gmail.com</a></p>
+            <p><strong>Phone / WhatsApp:</strong> +254 754 415 514</p>
+            <p><strong>Location:</strong> Nandi Hills, Kenya</p>
+
+            <h4 style="margin-top:12px">Cyber services I offer</h4>
+            <ul>
+              <li>Printing, scanning, and photocopy services</li>
+              <li>KRA services and online government forms</li>
+              <li>Web browsing and research support</li>
+              <li>Online applications (jobs, scholarships, etc.)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Professional links</h3>
+            <ul class="clean">
+              <li><strong>GitHub:</strong> <a href="https://github.com/Brianseverall" target="_blank" rel="noopener noreferrer">github.com/Brianseverall</a></li>
+              <li><strong>LinkedIn:</strong> <a href="https://ke.linkedin.com/in/brian-kiprop-281bb3353" target="_blank" rel="noopener noreferrer">ke.linkedin.com/in/brian-kiprop-281bb3353</a></li>
+              <li><strong>YouTube:</strong> <a href="https://youtube.com/@brianseverall?si=zoQg9bflOHDdNYzj" target="_blank" rel="noopener noreferrer">youtube.com/@brianseverall</a></li>
+              <li><strong>Facebook:</strong> <a href="https://www.facebook.com/BRIANSEVERALL10" target="_blank" rel="noopener noreferrer">facebook.com/BRIANSEVERALL10</a></li>
+              <li><strong>Portfolio link:</strong> <a href="#" id="portfolio-link">(replace with live URL)</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+     
+      <section id="submission" style="margin-top:22px">
+        <h2>Submission for grading</h2>
+        <div class="card">
+  <footer>
+    © {new Date ? new Date().getFullYear() : '2025'} Brian Kiprop — Built for course portfolio
+  </footer>
+</div>
+
+  </body>
+</html>
